@@ -147,8 +147,8 @@
       document.head.appendChild(s);
     }
     var typePlate = {
-      'birthstone': 'stone', 'birth-tree': 'tree', 'zodiac': 'zodiac',
-      'birth-month': 'moon', 'birth-date': 'moon', 'birth-time': 'moon', 'moon-phase': 'moon', 'life-path': 'moon'
+      'birth-month': 'moon', 'birth-date': 'moon', 'birth-time': 'moon',
+      'moon-phase': 'moon', 'life-path': 'moon', 'planet-age': 'moon'
     }[kind];
     var src = '';
     if (kind === 'birth-flower' && month >= 0) src = '../assets/entry/flowers/' + (month + 1) + '.jpg';
@@ -160,11 +160,7 @@
     if (src) {
       host.innerHTML = '<img src="' + src + '" alt="">';
       var img = host.firstChild;
-      var fellBack = false;
-      img.onerror = function () {
-        if (!fellBack && typePlate) { fellBack = true; img.src = '../assets/entry/' + typePlate + '.jpg'; return; }
-        host.innerHTML = svgFor(kind);
-      };
+      img.onerror = function () { host.innerHTML = svgFor(kind); };
     } else {
       host.innerHTML = svgFor(kind);
     }
