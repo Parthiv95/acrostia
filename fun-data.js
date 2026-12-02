@@ -216,7 +216,7 @@ window.FUN = (function () {
   }
   function ageBreakdown(bd, now) {
     var y = now.getFullYear() - bd.getFullYear(), m = now.getMonth() - bd.getMonth(), d = now.getDate() - bd.getDate();
-    if (d < 0) { m--; d += new Date(now.getFullYear(), now.getMonth(), 0).getDate(); }
+    if (d < 0) { m--; d = Math.round((now - new Date(now.getFullYear(), now.getMonth() - 1, Math.min(bd.getDate(), new Date(now.getFullYear(), now.getMonth(), 0).getDate()))) / 86400000); }
     if (m < 0) { y--; m += 12; }
     return { y: y, m: m, d: d };
   }
