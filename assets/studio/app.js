@@ -671,7 +671,7 @@
       do {
         plan = cols.map(function (set) { return layout(set, tsize, (wide ? colW : W) - 160); });
         // the couple card is drawn as labelled blocks, so THAT layout must be the one measured
-        bplans = isPairDraw ? blocks.map(function (g) { return layout(g.lines, tsize, (wide ? colW : W) - 200); }) : null;
+        bplans = isPairDraw ? blocks.map(function (g) { return layout(g.lines, tsize, (wide ? colW : W) - 110); }) : null;
         var tallest = isPairDraw
           ? (wide
             ? Math.max.apply(null, bplans.map(function (p2) { return p2.height; })) + 56 + 90 // +56 heading, +90 room for the closer below
@@ -701,21 +701,29 @@
       // grid when the card is wide, stacked only when it is portrait
       if (isPairDraw) {
         // the labels copy the DOM pair-name: italic serif in the deep gold,
-        // name as typed — not the caps sans the export used to draw
+        // name as typed — not the caps sans the export used to draw.
+        // measured first, then centered between the header and the closing
+        // line, so unequal name lengths don't leave a hole above the closer
+        var pairH = wide
+          ? Math.max.apply(null, bplans.map(function (p2) { return p2.height; })) + 56
+          : bplans.reduce(function (s, p2) { return s + p2.height; }, 0) + 56 * blocks.length + 14 * (blocks.length - 1);
+        var pinY = H - (wide ? 116 : 150) - 24; // 24px breath above the closer
+        var y0b = y + Math.max(0, (pinY - y - pairH) / 2);
         if (wide) {
           blocks.forEach(function (g, gi) {
             var x0 = 95 + gi * colW;
             x.textAlign = 'left';
             x.fillStyle = '#8A6420'; x.font = 'italic 600 18px Fraunces, Georgia, serif';
-            x.fillText(g.who, x0, y);
-            drawColumn(bplans[gi], x0, y + 42);
+            x.fillText(g.who, x0, y0b);
+            drawColumn(bplans[gi], x0, y0b + 42);
           });
         } else {
+          var yy2 = y0b;
           blocks.forEach(function (g) {
             x.textAlign = 'left';
             x.fillStyle = '#8A6420'; x.font = 'italic 600 18px Fraunces, Georgia, serif';
-            x.fillText(g.who, 110, y);
-            y = drawColumn(bplans[blocks.indexOf(g)], 110, y + 42) + 14;
+            x.fillText(g.who, 110, yy2);
+            yy2 = drawColumn(bplans[blocks.indexOf(g)], 110, yy2 + 42) + 14;
           });
         }
         x.textAlign = 'center';
