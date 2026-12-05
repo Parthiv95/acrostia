@@ -9,7 +9,7 @@
 <meta name="description" content="Type your birth date and see the exact moon phase that night: new moon, full moon, crescent or gibbous, with what it says about you. Free, instant.">
 <link rel="canonical" href="https://parthiv95.github.io/acrostia/moon-phase/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Birthstone by month, what your stone says | Acrostia">
+<meta property="og:title" content="What was the moon phase on my birthday? | Acrostia">
 <meta property="og:url" content="https://parthiv95.github.io/acrostia/./moon-phase/">
 <meta property="og:description" content="Your birthstone by month, what it has meant for centuries, and a poem to match.">
 <link rel="preload" as="font" type="font/woff2" href="../assets/fonts/Fraunces-300-700-n.woff2" crossorigin>
@@ -276,7 +276,7 @@
     if (!letters.length) letters = ['T','a','r','a'];
     letters.forEach(function (L) {
       var line = LINES[L.toUpperCase()] || 'o very easy to love,';
-      out += '<li><b>' + L.toUpperCase() + '</b>' + line.slice(1) + '</li>';
+      out += '<li><b>' + L.toUpperCase() + '</b>' + line + '</li>';
     });
     cPoem.innerHTML = out;
   });

@@ -9,7 +9,7 @@
 <meta name="description" content="Pick your birth month and get its personality, season, birthstone and birth flower in one card. Free, instant, all twelve months. Free, instant, and part of.">
 <link rel="canonical" href="https://parthiv95.github.io/acrostia/birth-month/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Birthstone by month, what your stone says | Acrostia">
+<meta property="og:title" content="What does your birth month say about you? | Acrostia">
 <meta property="og:url" content="https://parthiv95.github.io/acrostia/./birth-month/">
 <meta property="og:description" content="Pick your birth month and get its personality, season, birthstone and birth flower in one card. Free, instant, all twelve months. Free, instant, and part of.">
 <link rel="preload" as="font" type="font/woff2" href="../assets/fonts/Fraunces-300-700-n.woff2" crossorigin>
@@ -241,21 +241,6 @@
 
 <script>
 (function () {
-  var STONES = {
-    1:['Garnet','January','the stone people carried for <b>safe travel and steady resolve,</b> given to friends setting out on long journeys'],
-    2:['Amethyst','February','the stone of <b>clear heads and calm evenings,</b> worn by anyone who wanted their temper kept in order'],
-    3:['Aquamarine','March','the <b>sailor\'s stone,</b> believed to keep water calm and the person carrying it level in a storm'],
-    4:['Diamond','April','the stone of <b>unbreakable bonds,</b> which is why it ended up on rings and never really left'],
-    5:['Emerald','May','the stone of <b>spring and second sight,</b> said to sharpen the eyes and soften the tongue'],
-    6:['Pearl','June','the only stone made by a living thing, carried for <b>gentleness and long love</b>'],
-    7:['Ruby','July','the stone of <b>warm blood and courage,</b> set into armour by people who meant it'],
-    8:['Peridot','August','the <b>evening stone,</b> said to keep its color after dark and ward off bad dreams'],
-    9:['Sapphire','September','the stone of <b>truth and quiet judgment,</b> the one you gave someone you trusted entirely'],
-    10:['Opal','October','the stone of <b>every color at once,</b> carried by people who liked their luck mixed'],
-    11:['Topaz','November','the stone people carried for <b>calm and clear sight,</b> slipped into the pockets of sailors and given at births'],
-    12:['Turquoise','December','the <b>friendship stone,</b> given to protect the person you could not travel with']
-  };
-  var NAMES = ['January','February','March','April','May','June','July','August','September','October','November','December'];
   var LINES = {
     A:"lways the warmest one in the room,", B:"rings the party wherever you go,", C:"alm in a way that settles everyone,",
     D:"oes the small things that matter most,", E:"nergetic and bright,", F:"unny without even trying,",
@@ -276,7 +261,7 @@
     if (!letters.length) letters = ['T','a','r','a'];
     letters.forEach(function (L) {
       var line = LINES[L.toUpperCase()] || 'o very easy to love,';
-      out += '<li><b>' + L.toUpperCase() + '</b>' + line.slice(1) + '</li>';
+      out += '<li><b>' + L.toUpperCase() + '</b>' + line + '</li>';
     });
     cPoem.innerHTML = out;
   });

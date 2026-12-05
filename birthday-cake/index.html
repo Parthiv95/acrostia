@@ -9,7 +9,7 @@
 <meta name="description" content="Type any name and it gets piped in cream icing across the top of a real chocolate cake. Download your cake, free, instant, no sign up.">
 <link rel="canonical" href="https://parthiv95.github.io/acrostia/birthday-cake/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Birthstone by month, what your stone says | Acrostia">
+<meta property="og:title" content="Write your name on a birthday cake | Acrostia">
 <meta property="og:url" content="https://parthiv95.github.io/acrostia/./birthday-cake/">
 <meta property="og:description" content="Type any name and it gets piped in cream icing across the top of a real chocolate cake. Download your cake, free, instant, no sign up.">
 <link rel="preload" as="font" type="font/woff2" href="../assets/fonts/Fraunces-300-700-n.woff2" crossorigin>
@@ -65,11 +65,6 @@
   .entry input::placeholder{color:rgba(246,233,228,.4)}
   .entry input:focus{border-color:var(--gold)}
   .micro{margin-top:.9rem;font-size:.74rem;color:rgba(246,233,228,.45)}
-
-  .months{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:1.8rem;max-width:760px}
-  .mchip{appearance:none;border:1px solid rgba(200,154,75,.35);background:transparent;color:rgba(246,233,228,.7);border-radius:999px;padding:.45rem .85rem;font-size:.78rem;cursor:pointer;transition:all .2s}
-  .mchip:hover{border-color:var(--gold);color:var(--gold)}
-  .mchip.is-on{background:var(--gold);border-color:var(--gold);color:#241826;font-weight:600}
 
   /* the entry card */
   .entrycard{position:relative;background:linear-gradient(180deg,#2E1E31,#281929);border:1px solid rgba(200,154,75,.45);padding:clamp(22px,3vw,40px);margin-top:clamp(26px,3.4vw,46px);max-width:760px}
@@ -165,9 +160,7 @@
     <p class="crumb"><a href="../">Home</a><span>/</span><a href="../birthday/">Birthday Discovery</a><span>/</span><span id="crumbStone">Name on a cake</span></p>
     <p class="eyebrow">The Birthday Ledger · Reading 13 of 13</p>
     <h1>The name, written in icing and <em>candles.</em></h1>
-    <p class="lede">Every month has a stone that people have carried, gifted and believed in for centuries. Pick a month, read its entry, then take the stone's meaning straight into a poem.</p>
-
-    <div class="months" id="months"></div>
+    <p class="lede">The only birthday reading with an edible ending. Type any name, watch it get piped in cream icing across a chocolate cake, download it, then take the name straight into a poem.</p>
 
     <article class="entrycard">
       <p class="eno" id="eNo">Entry · Cake</p>
@@ -175,7 +168,7 @@
       <p class="range" id="eRange">one candle per year, one name per cake</p>
       <p class="body" id="eBody">The only reading that is not read at all: it is written, in icing, on a cake, and eaten before anyone can argue with it.</p>
       <div class="acts">
-        <a class="u-link" href="#poem">Write a topaz poem for someone</a>
+        <a class="u-link" href="#poem">Write a poem for someone</a>
         <a class="u-link" href="../studio/">See it on a card</a>
       </div>
     </article>
@@ -209,8 +202,8 @@
 <section class="bridge" id="poem">
   <div class="wrap bridge-in">
     <div>
-      <h2>Turn the stone into a <em>poem.</em></h2>
-      <p class="sub">The studio writes the stone's meaning into the verse, so the card carries both the name and the month.</p>
+      <h2>Turn the name into a <em>poem.</em></h2>
+      <p class="sub">The studio pipes the name across a cake and into the verse, so the card carries the whole birthday.</p>
       <form class="entry2" onsubmit="return false">
         <input id="nm" type="text" aria-label="Their name" placeholder="Type a name, e.g. Tara" autocomplete="off">
         <button class="pill" type="submit">Write the poem
@@ -220,13 +213,13 @@
     </div>
     <div class="card">
       <div class="nm" id="cName">Tara</div>
-      <div class="occ-line" id="cOcc">Topaz child, for a November birthday</div>
+      <div class="occ-line" id="cOcc">For a birthday with your name on the cake</div>
       <div class="rule"></div>
       <ul id="cPoem">
-        <li><b>T</b>ranquil as a topaz in the light,</li>
+        <li><b>T</b>he name the cake answers to,</li>
         <li><b>A</b>lways the warmest one in the room,</li>
         <li><b>R</b>are and quietly remarkable,</li>
-        <li><b>A</b> November child, steady and bright.</li>
+        <li><b>A</b>lways gone before it cools.</li>
       </ul>
       <svg class="heart" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7.5-4.7-9.4-9.1C1.2 8.2 3.4 5 6.8 5c2 0 3.7 1.1 4.5 2.7l.7 1.4.7-1.4C13.5 6.1 15.2 5 17.2 5c3.4 0 5.6 3.2 4.2 6.9C19.5 16.3 12 21 12 21z"/></svg>
     </div>
@@ -243,21 +236,6 @@
 
 <script>
 (function () {
-  var STONES = {
-    1:['Garnet','January','the stone people carried for <b>safe travel and steady resolve,</b> given to friends setting out on long journeys'],
-    2:['Amethyst','February','the stone of <b>clear heads and calm evenings,</b> worn by anyone who wanted their temper kept in order'],
-    3:['Aquamarine','March','the <b>sailor\'s stone,</b> believed to keep water calm and the person carrying it level in a storm'],
-    4:['Diamond','April','the stone of <b>unbreakable bonds,</b> which is why it ended up on rings and never really left'],
-    5:['Emerald','May','the stone of <b>spring and second sight,</b> said to sharpen the eyes and soften the tongue'],
-    6:['Pearl','June','the only stone made by a living thing, carried for <b>gentleness and long love</b>'],
-    7:['Ruby','July','the stone of <b>warm blood and courage,</b> set into armour by people who meant it'],
-    8:['Peridot','August','the <b>evening stone,</b> said to keep its color after dark and ward off bad dreams'],
-    9:['Sapphire','September','the stone of <b>truth and quiet judgment,</b> the one you gave someone you trusted entirely'],
-    10:['Opal','October','the stone of <b>every color at once,</b> carried by people who liked their luck mixed'],
-    11:['Topaz','November','the stone people carried for <b>calm and clear sight,</b> slipped into the pockets of sailors and given at births'],
-    12:['Turquoise','December','the <b>friendship stone,</b> given to protect the person you could not travel with']
-  };
-  var NAMES = ['January','February','March','April','May','June','July','August','September','October','November','December'];
   var LINES = {
     A:"lways the warmest one in the room,", B:"rings the party wherever you go,", C:"alm in a way that settles everyone,",
     D:"oes the small things that matter most,", E:"nergetic and bright,", F:"unny without even trying,",
@@ -265,36 +243,9 @@
     J:"oy seems to follow you around,", K:"ind in the ways that count,", L:"ights up a dull afternoon,",
     M:"aking days feel light,", N:"ever too busy for anyone,", O:"pen hearted and open handed,",
     P:"atient beyond all reason,", Q:"uirky in the best possible way,", R:"are and quietly remarkable,",
-    S:"teadier than the tide,", T:"ranquil as a topaz in the light,", U:"nfailingly kind,", V:"ery easy to love,",
+    S:"teadier than the tide,", T:"he name the cake answers to,", U:"nfailingly kind,", V:"ery easy to love,",
     W:"arms every room you enter,", X:" marks the spot, and so do you,", Y:"ou make it look effortless,", Z:"estful and wild at once."
   };
-  var months = document.getElementById('months');
-  var eNo = document.getElementById('eNo'), eStone = document.getElementById('eStone'),
-      eRange = document.getElementById('eRange'), eBody = document.getElementById('eBody'),
-      crumb = document.getElementById('crumbStone'), cOcc = document.getElementById('cOcc');
-  var cur = new Date().getMonth() + 1;
-  var q = +new URLSearchParams(location.search).get('m');
-  if (q >= 1 && q <= 12) cur = q;
-
-  NAMES.forEach(function (n, i) {
-    var b = document.createElement('button');
-    b.className = 'mchip'; b.type = 'button'; b.textContent = n;
-    b.addEventListener('click', function () { set(i + 1); });
-    months.appendChild(b);
-  });
-  function set(m) {
-    cur = m;
-    var st = STONES[m];
-    eNo.textContent = 'Entry · ' + st[1];
-    eStone.textContent = st[0];
-    eRange.textContent = st[1] + ', by the modern list';
-    eBody.innerHTML = 'The stone people carried for ' + st[2] + '. Old lists agree on the feeling more than the fact, which is usually how traditions work. ' + st[0] + ' remains the ' + st[1] + ' stone on nearly every list printed since 1912.';
-    crumb.textContent = 'Birthstone';
-    cOcc.textContent = st[0] + ' child, for a ' + st[1].toLowerCase() + ' birthday';
-    document.querySelectorAll('.mchip').forEach(function (c, i) { c.classList.toggle('is-on', i === m - 1); });
-  }
-  set(cur);
-
   var name = document.getElementById('nm'), cName = document.getElementById('cName'), cPoem = document.getElementById('cPoem');
   name.addEventListener('input', function () {
     var v = name.value.trim() || 'Tara';
@@ -303,7 +254,7 @@
     if (!letters.length) letters = ['T','a','r','a'];
     letters.forEach(function (L) {
       var line = LINES[L.toUpperCase()] || 'o very easy to love,';
-      out += '<li><b>' + L.toUpperCase() + '</b>' + line.slice(1) + '</li>';
+      out += '<li><b>' + L.toUpperCase() + '</b>' + line + '</li>';
     });
     cPoem.innerHTML = out;
   });

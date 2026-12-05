@@ -276,7 +276,7 @@
     if (!letters.length) letters = ['T','a','r','a'];
     letters.forEach(function (L) {
       var line = LINES[L.toUpperCase()] || 'o very easy to love,';
-      out += '<li><b>' + L.toUpperCase() + '</b>' + line.slice(1) + '</li>';
+      out += '<li><b>' + L.toUpperCase() + '</b>' + line + '</li>';
     });
     cPoem.innerHTML = out;
   });
