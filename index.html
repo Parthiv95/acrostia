@@ -68,6 +68,8 @@
   .search{margin-top:1.9rem;display:flex;align-items:center;gap:.5rem;background:#fff;border-radius:999px;padding:.42rem .42rem .42rem 1.35rem;box-shadow:0 12px 26px -18px rgba(107,31,45,.55);max-width:520px;border:1px solid rgba(200,154,75,.4)}
   .search input{min-width:0;flex:1;border:0;outline:none;background:transparent;font-size:.98rem;color:var(--ink);font-family:Inter,sans-serif;padding:.6rem 0}
   .search input::placeholder{color:rgba(44,32,36,.38)}
+  .search:focus-within{border-color:rgba(200,154,75,.9);box-shadow:0 12px 26px -18px rgba(107,31,45,.55),0 0 0 3px rgba(200,154,75,.3)}
+  .search input:focus-visible{outline:none}
   .search button{border:0;cursor:pointer}
   .feats{margin-top:1.7rem;display:flex;gap:clamp(14px,2vw,30px);flex-wrap:wrap}
   .feat{display:flex;align-items:center;gap:.65rem;font-size:.86rem;line-height:1.3;color:#4A3A3E;font-weight:500;max-width:10.5rem}
@@ -78,7 +80,6 @@
   .hero-art{position:relative;perspective:1400px;aspect-ratio:16/9}
   .hero-art > img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:74% 46%;display:block}
   .poem-wrap{position:absolute;left:33%;top:5.5%;width:39%;transform-style:preserve-3d;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) rotateZ(-3deg);transition:transform .18s ease-out;will-change:transform}
-  .poem-shadow{position:absolute;inset:8% -5% -8% 5%;background:radial-gradient(closest-side,rgba(96,44,54,.5),rgba(96,44,54,0) 75%);filter:blur(16px);transform:translateZ(-70px)}
   .poem-card{position:relative;background:linear-gradient(180deg,#FFFDF8,#FBF3E8);padding:5.2% 4.4% 4.2%;box-shadow:0 1px 0 rgba(255,255,255,.9) inset,0 0 0 1px rgba(200,154,75,.22);border-radius:2px;transform-style:preserve-3d}
   .poem-card::after{content:"";position:absolute;inset:4.5%;border:1px solid rgba(200,154,75,.4);pointer-events:none}
   .poem-card .nm{font-family:"Great Vibes",cursive;font-size:8.4cqw;line-height:1;text-align:center;color:var(--gold-deep);transform:translateZ(26px)}
@@ -178,7 +179,6 @@
     .hero{grid-template-columns:1fr;gap:1.6rem}
     .hero-art{order:2}
     .poem-wrap{left:auto;right:auto;top:auto;position:relative;width:auto;margin:-46px 12px 0;transform:none !important}
-    .poem-shadow{display:none}
     .poem-card{padding:26px 20px 20px;box-shadow:0 26px 44px -26px rgba(110,50,60,.5)}
     .poem-card .nm{font-size:2.4rem}
     .poem-card ul{font-size:.88rem;margin-top:1rem;line-height:1.75}
@@ -328,7 +328,6 @@
   <figure class="hero-art" id="art">
     <img width="1440" height="808" src="assets/floral/hero2-1440.jpg" alt="An envelope, a satin ribbon with a wax seal and a fountain pen on ivory silk">
     <div class="poem-wrap" id="card">
-      <div class="poem-shadow"></div>
       <div class="poem-card">
         <div class="nm" id="cardName">Emma</div>
         <div class="rule"></div>
